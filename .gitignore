@@ -26,7 +26,6 @@ derby.log
 # DuckDB
 *.duckdb
 *.db
-duckdb/
 analytics.duckdb
 
 # Data files (raw & processed)
