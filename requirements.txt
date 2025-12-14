@@ -1,0 +1,29 @@
+# NOTE:
+# Business Intelligence tools (Power BI / Tableau) are installed separately
+# and are not managed via pip
+
+python-dotenv==1.0.1
+pandas==2.2.3
+numpy==1.26.4
+
+pyspark==3.5.3
+
+# Columnar storage
+pyarrow==16.1.0
+fastparquet==2024.5.0
+
+# Analytical database
+duckdb==1.1.3
+
+# Orchestration 
+prefect==2.19.9
+
+# Data quality / transformations
+great-expectations==0.18.14
+
+# Visualization & export => for BI prep
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Logging 
+loguru==0.7.2
