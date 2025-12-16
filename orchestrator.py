@@ -16,9 +16,12 @@ def extract_task():
 
     logger.info("Extracting Parquet data")
     df_parquet = extractor.extract_parquet("./data/raw/data2.parquet")
+    
+    logger.info("Extracting JSON data")
+    df_json = extractor.extract_json("./data/raw/datajson.json")
 
     logger.info("Data extraction completed successfully")
-    return df_csv, df_parquet
+    return df_csv, df_parquet, df_json
 
 
 @task
@@ -26,20 +29,17 @@ def transform_task(dfs):
     logger = get_run_logger()
     logger.info("Starting data transformation")
 
-    # 1. Combine DataFrames
+    # 1. Combine DataFrames safely
     combined_df = dfs[0]
     for df in dfs[1:]:
+        # unionByName with allowMissingColumns handles different schemas
         combined_df = combined_df.unionByName(df, allowMissingColumns=True)
 
     logger.info("DataFrames combined")
 
-    # 2. Apply transformations
+    # 2. Apply transformations using your transformer
     transformer = DataFrameTransformer(combined_df)
-    df_transformed = (
-        transformer
-        .fill_nulls({})
-        .get()
-    )
+    df_transformed = transformer.fill_nulls({}).get()
 
     logger.info("Data transformation completed successfully")
     return df_transformed
@@ -50,6 +50,7 @@ def load_task(df):
     logger = get_run_logger()
     logger.info("Starting load to DuckDB")
 
+    # Convert to pandas internally handles any Spark issues
     load_to_duckdb(df)
 
     logger.info("Data successfully loaded into DuckDB")
@@ -61,9 +62,14 @@ def etl_pipeline():
     logger = get_run_logger()
     logger.info("ETL pipeline started")
 
+    # Extract
     dfs = extract_task()
+
+    # Transform
     df_transformed = transform_task(dfs)
-    load_task(df_transformed)  # enable when ready
+
+    # Load
+    load_task(df_transformed)
 
     logger.info("ETL pipeline completed successfully")
 
