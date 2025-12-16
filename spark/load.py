@@ -1,7 +1,7 @@
 import duckdb
 from pyspark.sql import DataFrame
 
-def load_to_duckdb(df: DataFrame, db_path="./db/analytics.duckdb", table_name="transactions"):
+def load_to_duckdb(df: DataFrame, db_path="./duckdb/analytics.duckdb", table_name="transactions"):
     # Convert Spark DataFrame to Pandas (DuckDB reads pandas efficiently)
     pdf = df.toPandas()
     
