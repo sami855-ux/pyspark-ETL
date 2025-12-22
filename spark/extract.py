@@ -15,11 +15,6 @@ logger = logging.getLogger(__name__)
 class SparkDataExtractor:
     """
     SparkDataExtractor
-    ------------------
-    This class is responsible for:
-    - Creating and managing a SparkSession
-    - Extracting data from CSV, JSON, and Parquet files
-    - Performing basic validation such as file existence checks
     """
 
     def __init__(self, app_name: str = "AdvancedETL"):
