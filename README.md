@@ -30,20 +30,20 @@ To the **SSP (Secretaria de Segurança Pública)** for providing the dataset pro
     CSV[CSV Dataset] --> Extract
     JSON[JSON Dataset] --> Extract
     Parquet[Parquet Dataset] --> Extract
-    
+
     %% ETL Process
     Extract --> Transform[Transform with PySpark]
     Transform --> Load[Load to DuckDB]
-    
+
     %% Orchestration & Scheduling
     Load --> Orchestrator[Prefect Orchestrator and<br/>Scheduled Execution]
-    
+
     %% Data Modeling
     Orchestrator --> dbt[dbt Models<br/>Transform in DuckDB]
-    
+
     %% Final Output
     dbt --> Dashboard[BI Dashboard]
-    
+
     %% Dark Theme with better contrast
     style CSV fill:#1e293b,stroke:#334155,color:#f8fafc
     style JSON fill:#1e293b,stroke:#334155,color:#f8fafc
@@ -53,7 +53,7 @@ To the **SSP (Secretaria de Segurança Pública)** for providing the dataset pro
     style Orchestrator fill:#3730a3,stroke:#4f46e5,color:#f8fafc
     style dbt fill:#1e293b,stroke:#334155,color:#f8fafc
     style Dashboard fill:#1e293b,stroke:#334155,color:#f8fafc
-    
+
     %% Dark background for entire graph
     linkStyle default stroke:#64748b
 ```
@@ -75,27 +75,31 @@ source venv/bin/activate  # Linux/macOS
 venv\Scripts\activate     # Windows
 
 ```
+
 ### 3. Install Dependencies
-   
+
 ```bash
 pip install -r requirements.txt
 ```
+
 Requirements include:
+
 - pyspark
 - duckdb
 - perfect
 
 ### 4. Run ETL
+
 ```bash
 python orechestration.py
 ```
 
 This script will:
+
 - Read the raw dataset (CSV, json and Parquet).
 - Transform and clean the data using PySpark.
 - Load it into a DuckDB database for analytics
 - Give a proccesed parquet file
-
 
 ### 5. Query Data in DuckDB
 
@@ -108,19 +112,19 @@ print(results)
 
 ## 👥 Team Members & Contributions
 
-| ID         | Name                  | Role / Contribution                                             |
-|------------|-----------------------|-----------------------------------------------------------------|
-| dbu1402284 | Samuel Tale           | PySpark ETL scripts, data cleaning, and transformation          |
-| dbu1401117 | Daniel Kumilachewu    | DuckDB integration, table creation, and loading functions       |
-| dbu1402286 | Samuel Esubalew       | Data analysis, visualizations, and exploratory insights         |
-| dbu1401987 | Biniyam Nibret        | Documentation, pipeline orchestration, and project management   |
-
+| ID         | Name               | Role / Contribution                                           |
+| ---------- | ------------------ | ------------------------------------------------------------- |
+| dbu1402284 | Samuel Tale        | PySpark ETL scripts, data cleaning, and transformation        |
+| dbu1401117 | Daniel Kumilachewu | DuckDB integration, table creation, and loading functions     |
+| dbu1402286 | Samuel Esubalew    | Data analysis, visualizations, and exploratory insights       |
+| dbu1401987 | Biniyam Nibret     | Documentation, pipeline orchestration, and project management |
 
 ## Orchestration & Scheduled Execution
 
 The project includes a lightweight orchestration layer that coordinates the end-to-end ETL pipeline and supports scheduled execution through deployment configurations. This ensures the pipeline runs automatically at defined intervals with consistent and repeatable results.
 
 Orchestration & Deployment Structure
+
 ```graphql
 etl-spark/
 ├── orchestrator.py          # Main ETL orchestration file
@@ -130,20 +134,22 @@ etl-spark/
 ├── spark/
 │   ├── extract.py           # Data extraction logic
 │   ├── transform.py         # Data transformation logic
-│   └── load.py 
+│   └── load.py
 ```
+
 ### Orchestrator Overview
 
 The orchestrator.py file acts as the central controller of the ETL pipeline. It sequentially executes Spark-based extraction, transformation, and loading tasks while managing execution flow and logging.
 
 Key responsibilities:
+
 - Initiates data extraction from the data/ directory
 - Executes PySpark transformations
 - Loads processed data into DuckDB (dev.duckdb)
 - Controls task execution order (Extract → Transform → Load)
 - Produces logs for monitoring and debugging
 
-## dbt Files 
+## dbt Files
 
 This project includes dbt models and tests for transforming and validating data:
 
@@ -152,3 +158,4 @@ This project includes dbt models and tests for transforming and validating data:
 
 > These dbt files help ensure data integrity and consistency throughout the pipeline.
 
+![Dashboard](screenshot/bi.png)
