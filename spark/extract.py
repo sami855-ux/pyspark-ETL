@@ -20,7 +20,7 @@ class SparkDataExtractor:
         """Create and return a SparkSession."""
         if self.spark is None:
             logger.info(f"Initializing SparkSession with app name '{self.app_name}'")
-            self.spark = SparkSession.builder.appName(self.app_name).getOrCreate()
+            self.spark = SparkSession.builder.config("spark.sql.parquet.int96RebaseModeInRead", "CORRECTED").config("spark.sql.parquet.datetimeRebaseModeInRead", "CORRECTED").appName(self.app_name).getOrCreate()
             logger.info("SparkSession created successfully")
         return self.spark
 
@@ -39,31 +39,15 @@ class SparkDataExtractor:
         return df
 
    
-
     def extract_json(self, path: str) -> DataFrame:
         self._check_file_exists(path)
         spark = self.create_spark_session()
         logger.info(f"Reading JSON file from {path}")
 
-        # Read JSON with multiline
-        df = spark.read.option("multiLine", True).json(path)
+        df = spark.read.json(path)
 
-        # Explode the items array
-        df = df.select(F.explode("items").alias("item"))
-
-        # Flatten nested fields
-        df_flat = df.select(
-            F.col("item.id").alias("id"),
-            F.col("item.kind").alias("kind"),
-            F.col("item.etag").alias("etag"),
-            F.col("item.snippet.channelId").alias("channelId"),
-            F.col("item.snippet.title").alias("title"),
-            F.col("item.snippet.assignable").alias("assignable")
-        )
-
-        logger.info(f"JSON data extracted successfully with {df_flat.count()} records")
-        return df_flat
-
+        logger.info(f"JSON data extracted successfully with {df.count()} records")
+        return df
 
     def extract_parquet(self, path: str) -> DataFrame:
         """Extract data from a Parquet file into a Spark DataFrame."""
