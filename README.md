@@ -120,9 +120,9 @@ print(results)
 | ID         | Name                  | Role / Contribution                                             |
 |------------|-----------------------|-----------------------------------------------------------------|
 | dbu1402284 | Samuel Tale           | PySpark ETL scripts, data cleaning, and transformation          |
-| —          | Daniel Kumilachewu    | DuckDB integration, table creation, and loading functions       |
+| dbu1401117 | Daniel Kumilachewu    | DuckDB integration, table creation, and loading functions       |
 | dbu1402286 | Samuel Esubalew       | Data analysis, visualizations, and exploratory insights         |
-| —          | Biniyam Nibret        | Documentation, pipeline orchestration, and project management   |
+| dbu1401987 | Biniyam Nibret        | Documentation, pipeline orchestration, and project management   |
 
 
 ## Orchestration & Scheduled Execution
