@@ -23,12 +23,6 @@ def load_to_duckdb(
     # If the database file does not exist, DuckDB creates it
     con = duckdb.connect(database=db_path)
 
-    # -----------------------------------
-    # Create target table if it doesn't exist
-    # -----------------------------------
-    # The WHERE FALSE ensures:
-    # - Table schema is created
-    # - No data is inserted at this step
     con.execute(f"""
         CREATE TABLE IF NOT EXISTS {table_name} AS
         SELECT * FROM pdf WHERE FALSE
@@ -38,9 +32,7 @@ def load_to_duckdb(
     # This makes the Pandas DF accessible in SQL as a temporary table
     con.register("tmp_pdf", pdf)
 
-    # -----------------------------------
     # Insert data into DuckDB table
-    # -----------------------------------
     # Data is inserted safely using DuckDB's Pandas binding
     con.execute(f"""
         INSERT INTO {table_name}
