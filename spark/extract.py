@@ -55,10 +55,7 @@ class SparkDataExtractor:
         """
         Reads a CSV file into a Spark DataFrame.
 
-        Parameters:
-        - path: file path to the CSV file
-        - header: whether the CSV has a header row
-        - infer_schema: whether Spark should infer column data types
+        
         """
 
         # Ensure file exists before reading
