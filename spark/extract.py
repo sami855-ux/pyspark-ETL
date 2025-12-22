@@ -21,7 +21,7 @@ class SparkDataExtractor:
         and SparkSession reference.
         """
         self.app_name = app_name
-        self.spark = None  # SparkSession will be created lazily
+        self.spark = None  
 
     def create_spark_session(self) -> SparkSession:
         """
