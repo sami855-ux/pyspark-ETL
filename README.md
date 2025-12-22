@@ -84,3 +84,41 @@ source venv/bin/activate  # Linux/macOS
 venv\Scripts\activate     # Windows
 
 ```
+### 3. Install Dependencies
+   
+```bash
+pip install -r requirements.txt
+```
+Requirements include:
+- pyspark
+- duckdb
+- perfect
+
+### 4. Run ETL
+```bash
+python etl/load_to_duckdb.py
+```
+
+This script will:
+- Read the raw dataset (CSV, json and Parquet).
+- Transform and clean the data using PySpark.
+- Load it into a DuckDB database for analytics
+- Give a proccesed parquet file
+
+
+### 5. Query Data in DuckDB
+
+```bash
+import duckdb
+con = duckdb.connect("duckdb/analytics.duckdb")
+results = con.execute("SELECT crime_type, COUNT(*) FROM incidents GROUP BY crime_type").fetchall()
+print(results)
+```
+
+## Team Members & Contributions
+
+Id             Name	             Role / Contribution
+dbu1402284  Samuel tale 	      PySpark ETL scripts, data cleaning and transformation
+            Daniel kumilachewu    DuckDB integration, table creation and loading functions
+dbu1402286  Samuel esubalew       Data analysis, visualizations, and exploratory insights
+            Biniyam Nibret        Documentation, pipeline orchestration, and project management
