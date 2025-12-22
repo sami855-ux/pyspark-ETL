@@ -116,7 +116,6 @@ class SparkDataExtractor:
     def _check_file_exists(self, path: str):
         """
         Internal helper method to verify file existence.
-        Raises an exception if the file does not exist.
         """
 
         if not Path(path).exists():
