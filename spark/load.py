@@ -16,10 +16,8 @@ def load_to_duckdb(
     # -----------------------------------
     # This prevents loading very large datasets into memory
     df_limited = df.limit(max_rows)
-
-    # -----------------------------------
+    
     # Convert Spark DataFrame to Pandas
-    # -----------------------------------
     # DuckDB integrates natively with Pandas DataFrames
     pdf = df_limited.toPandas()
 
