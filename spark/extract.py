@@ -62,7 +62,6 @@ class SparkDataExtractor:
         spark = self.create_spark_session()
         logger.info(f"Reading CSV file from {path}")
 
-        # Read CSV file
         df = (
             spark.read
             .option("header", header)
