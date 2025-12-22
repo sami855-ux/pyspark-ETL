@@ -10,9 +10,8 @@ class DataFrameTransformer:
     def __init__(self, df: DataFrame):
         self.df = df
 
-    # -----------------------
+    
     # Row and Column Operations
-    # -----------------------
     def filter_rows(self, condition: Union[str, 'Column']) -> 'DataFrameTransformer':
         self.df = self.df.filter(condition)
         return self
