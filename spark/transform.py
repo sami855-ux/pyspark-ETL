@@ -37,9 +37,9 @@ class DataFrameTransformer:
         self.df = self.df.withColumn(column_name, when(condition, true_value).otherwise(false_value))
         return self
 
-    # -----------------------
+     
     # Sorting and Aggregation
-    # -----------------------
+   
     def sort_dataframe(self, columns: List[str], ascending: bool = True) -> 'DataFrameTransformer':
         self.df = self.df.orderBy([col(c).asc() if ascending else col(c).desc() for c in columns])
         return self
