@@ -56,7 +56,7 @@ class SparkDataExtractor:
         
         """
 
-        # Ensure file exists before reading
+        # Ensure File Exists Before Reading
         self._check_file_exists(path)
 
         spark = self.create_spark_session()

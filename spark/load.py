@@ -39,5 +39,5 @@ def load_to_duckdb(
         SELECT * FROM tmp_pdf
     """)
 
-    # Close the database connection
+    # Close The database connection
     con.close()
