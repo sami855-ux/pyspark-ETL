@@ -11,9 +11,7 @@ def load_to_duckdb(
     table_name="incidents",
     max_rows=10000
 ):
-    # -----------------------------------
     # Limit the number of rows in Spark DF
-    # -----------------------------------
     # This prevents loading very large datasets into memory
     df_limited = df.limit(max_rows)
     
