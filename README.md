@@ -33,21 +33,32 @@ Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the data
 
 ## Architecture Diagram
 
-Raw Crime Data (CSV/Parquet)
-│
-▼
-PySpark ETL
-
-    Clean & transform data
-
-    Aggregate, filter, add derived fields
-    │
-    ▼
-    DuckDB
-
-    Store processed data
-
-    Enable fast SQL queries for analysis
+```mermaid
+graph TB
+    A[CSV Files] --> E[Extract]
+    B[Parquet Files] --> E
+    C[JSON/API Data] --> E
+    D[Database Sources] --> E
+    E --> F[📦 Orchestration]
+    F --> G[⚡ PySpark Processing]
+    G --> H[Data Cleaning]
+    H --> I[Aggregation]
+    I --> J[Feature Engineering]
+    J --> K[Quality Validation]
+    K --> L[🦆 DuckDB Storage]
+    L --> M[📈 BI Dashboard]
+    M --> N[Tableau]
+    M --> O[Looker]
+    M --> P[Power BI]
+    
+    style A fill:#e1f5fe
+    style B fill:#e1f5fe
+    style C fill:#e1f5fe
+    style D fill:#e1f5fe
+    style F fill:#f3e5f5
+    style G fill:#e8f5e8
+    style L fill:#fff3e0
+```
 
 ## Installation & Running the Pipeline
 
