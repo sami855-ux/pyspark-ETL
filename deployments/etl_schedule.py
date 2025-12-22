@@ -5,7 +5,6 @@ from prefect.server.schemas.schedules import CronSchedule
 from orchestrator import etl_pipeline
 
 
-# -----------------------------
 # Create a Scheduled Deployment
 # -----------------------------
 deployment = Deployment.build_from_flow(
