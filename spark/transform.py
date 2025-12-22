@@ -70,7 +70,7 @@ class DataFrameTransformer:
         return self
 
     
-    # Row Cleaning / Dropping
+    # Row Cleaning / dropping
     
     def drop_null_rows(self, columns: List[str], how: str = "any") -> 'DataFrameTransformer':
         """
