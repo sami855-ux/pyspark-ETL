@@ -10,8 +10,6 @@ The goal of this project is to:
 - Store the processed data efficiently in **DuckDB** for analytics.
 - Enable visualization and potential predictive analysis on crime trends.
 
----
-
 ## Dataset
 
 ### Context
@@ -33,8 +31,6 @@ Brazil has a strong Freedom of Information law, allowing citizens to request pub
 
 Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the dataset promptly.
 
----
-
 ## Architecture Diagram
 
 Raw Crime Data (CSV/Parquet)
@@ -52,8 +48,6 @@ PySpark ETL
     Store processed data
 
     Enable fast SQL queries for analysis
-
----
 
 ## Installation & Running the Pipeline
 
