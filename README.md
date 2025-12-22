@@ -34,30 +34,37 @@ Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the data
 ## Architecture Diagram
 
 ```mermaid
-graph TB
-    A[CSV Files] --> E[Extract]
-    B[Parquet Files] --> E
-    C[JSON/API Data] --> E
-    D[Database Sources] --> E
-    E --> F[📦 Orchestration]
-    F --> G[⚡ PySpark Processing]
-    G --> H[Data Cleaning]
-    H --> I[Aggregation]
-    I --> J[Feature Engineering]
-    J --> K[Quality Validation]
-    K --> L[🦆 DuckDB Storage]
-    L --> M[📈 BI Dashboard]
-    M --> N[Tableau]
-    M --> O[Looker]
-    M --> P[Power BI]
+    graph TB
+    %% Data Sources
+    CSV[📄 CSV Dataset] --> Extract
+    JSON[📋 JSON Dataset] --> Extract
+    Parquet[🟦 Parquet Dataset] --> Extract
     
-    style A fill:#e1f5fe
-    style B fill:#e1f5fe
-    style C fill:#e1f5fe
-    style D fill:#e1f5fe
-    style F fill:#f3e5f5
-    style G fill:#e8f5e8
-    style L fill:#fff3e0
+    %% ETL Process
+    Extract --> Transform[Transform with PySpark]
+    Transform --> Load[Load to DuckDB]
+    
+    %% Orchestration & Scheduling
+    Load --> Orchestrator[🔄 Prefect Orchestrator<br/>Scheduled Execution]
+    
+    %% Data Modeling
+    Orchestrator --> dbt[🛠️ dbt Models<br/>Transform in DuckDB]
+    
+    %% Final Output
+    dbt --> Dashboard[📊 BI Dashboard]
+    
+    %% Dark Theme with better contrast
+    style CSV fill:#1e293b,stroke:#334155,color:#f8fafc
+    style JSON fill:#1e293b,stroke:#334155,color:#f8fafc
+    style Parquet fill:#1e293b,stroke:#334155,color:#f8fafc
+    style Transform fill:#0f172a,stroke:#1e293b,color:#f8fafc
+    style Load fill:#0f172a,stroke:#1e293b,color:#f8fafc
+    style Orchestrator fill:#3730a3,stroke:#4f46e5,color:#f8fafc
+    style dbt fill:#1e293b,stroke:#334155,color:#f8fafc
+    style Dashboard fill:#1e293b,stroke:#334155,color:#f8fafc
+    
+    %% Dark background for entire graph
+    linkStyle default stroke:#64748b
 ```
 
 ## Installation & Running the Pipeline
