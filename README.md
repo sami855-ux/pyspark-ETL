@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project processes and analyzes **10 years of crime data** from the largest city in South America, São Paulo, Brazil. The dataset was collected via Brazil’s Freedom of Information law and includes all crime occurrences handled by the PM (Polícia Militar).
+This project processes and analyzes **3 years of crime data** from the largest city in South America, São Paulo, Brazil. The dataset was collected via Brazil’s Freedom of Information law and includes all crime occurrences handled by the PM (Polícia Militar) that have three datasets(csv, json and parquet).
 
 The goal of this project is to:
 
@@ -12,24 +12,15 @@ The goal of this project is to:
 
 ## Dataset
 
-### Context
-
-Brazil has a strong Freedom of Information law, allowing citizens to request public data. Despite legal access, bureaucracy often makes it hard to retrieve. This dataset represents a **massive information request** made to the São Paulo government, covering the last 10 years of crime records.
-
 ### Content
 
 - Structured data about all crime occurrences acted upon by the PM.
 - Inconsistent completeness due to delayed reporting in some areas.
 - Excludes historical details of each crime report for privacy reasons.
 
-### Inspiration
-
-- Visualize how crime has evolved over time and across different areas of São Paulo.
-- Predict high-risk times and locations to help police deployment and planning.
-
 ### Acknowledgements
 
-Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the dataset promptly.
+To the **SSP (Secretaria de Segurança Pública)** for providing the dataset promptly.
 
 ## Architecture Diagram
 
@@ -151,3 +142,13 @@ Key responsibilities:
 - Loads processed data into DuckDB (dev.duckdb)
 - Controls task execution order (Extract → Transform → Load)
 - Produces logs for monitoring and debugging
+
+## dbt Files 
+
+This project includes dbt models and tests for transforming and validating data:
+
+- **Models:** SQL files in `dbt/models/` that define staging and final tables.
+- **Tests:** YAML tests in `dbt/sources.yml` to ensure data quality.
+
+> These dbt files help ensure data integrity and consistency throughout the pipeline.
+
