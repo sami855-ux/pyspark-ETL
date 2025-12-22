@@ -36,22 +36,22 @@ Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the data
 ```mermaid
     graph TB
     %% Data Sources
-    CSV[📄 CSV Dataset] --> Extract
-    JSON[📋 JSON Dataset] --> Extract
-    Parquet[🟦 Parquet Dataset] --> Extract
+    CSV[CSV Dataset] --> Extract
+    JSON[JSON Dataset] --> Extract
+    Parquet[Parquet Dataset] --> Extract
     
     %% ETL Process
     Extract --> Transform[Transform with PySpark]
     Transform --> Load[Load to DuckDB]
     
     %% Orchestration & Scheduling
-    Load --> Orchestrator[🔄 Prefect Orchestrator<br/>Scheduled Execution]
+    Load --> Orchestrator[Prefect Orchestrator and<br/>Scheduled Execution]
     
     %% Data Modeling
-    Orchestrator --> dbt[🛠️ dbt Models<br/>Transform in DuckDB]
+    Orchestrator --> dbt[dbt Models<br/>Transform in DuckDB]
     
     %% Final Output
-    dbt --> Dashboard[📊 BI Dashboard]
+    dbt --> Dashboard[BI Dashboard]
     
     %% Dark Theme with better contrast
     style CSV fill:#1e293b,stroke:#334155,color:#f8fafc
@@ -124,3 +124,30 @@ print(results)
 | dbu1402286 | Samuel Esubalew       | Data analysis, visualizations, and exploratory insights         |
 | —          | Biniyam Nibret        | Documentation, pipeline orchestration, and project management   |
 
+
+## Orchestration & Scheduled Execution
+
+The project includes a lightweight orchestration layer that coordinates the end-to-end ETL pipeline and supports scheduled execution through deployment configurations. This ensures the pipeline runs automatically at defined intervals with consistent and repeatable results.
+
+Orchestration & Deployment Structure
+
+etl-spark/
+├── orchestrator.py          # Main ETL orchestration file
+├── deployments/             # Scheduling & execution configurations
+│   ├── schedule.sh          # Shell script for scheduled execution
+│   └── run_pipeline.sh      # Pipeline runner script
+├── spark/
+│   ├── extract.py           # Data extraction logic
+│   ├── transform.py         # Data transformation logic
+│   └── load.py 
+
+### Orchestrator Overview
+
+The orchestrator.py file acts as the central controller of the ETL pipeline. It sequentially executes Spark-based extraction, transformation, and loading tasks while managing execution flow and logging.
+
+Key responsibilities:
+- Initiates data extraction from the data/ directory
+- Executes PySpark transformations
+- Loads processed data into DuckDB (dev.duckdb)
+- Controls task execution order (Extract → Transform → Load)
+- Produces logs for monitoring and debugging
