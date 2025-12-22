@@ -130,7 +130,7 @@ print(results)
 The project includes a lightweight orchestration layer that coordinates the end-to-end ETL pipeline and supports scheduled execution through deployment configurations. This ensures the pipeline runs automatically at defined intervals with consistent and repeatable results.
 
 Orchestration & Deployment Structure
-
+```graphql
 etl-spark/
 ├── orchestrator.py          # Main ETL orchestration file
 ├── deployments/             # Scheduling & execution configurations
@@ -140,7 +140,7 @@ etl-spark/
 │   ├── extract.py           # Data extraction logic
 │   ├── transform.py         # Data transformation logic
 │   └── load.py 
-
+```
 ### Orchestrator Overview
 
 The orchestrator.py file acts as the central controller of the ETL pipeline. It sequentially executes Spark-based extraction, transformation, and loading tasks while managing execution flow and logging.
