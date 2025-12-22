@@ -72,8 +72,8 @@ Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the data
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/crime-data-etl.git
-cd crime-data-etl
+git clone https://github.com/sami855-ux/pyspark-ETL.git
+cd pyspark-ETL
 ```
 
 ### 2. Create a Python Environment
@@ -96,7 +96,7 @@ Requirements include:
 
 ### 4. Run ETL
 ```bash
-python etl/load_to_duckdb.py
+python orechestration.py
 ```
 
 This script will:
@@ -115,10 +115,12 @@ results = con.execute("SELECT crime_type, COUNT(*) FROM incidents GROUP BY crime
 print(results)
 ```
 
-## Team Members & Contributions
+## 👥 Team Members & Contributions
 
-Id             Name	             Role / Contribution
-dbu1402284  Samuel tale 	      PySpark ETL scripts, data cleaning and transformation
-            Daniel kumilachewu    DuckDB integration, table creation and loading functions
-dbu1402286  Samuel esubalew       Data analysis, visualizations, and exploratory insights
-            Biniyam Nibret        Documentation, pipeline orchestration, and project management
+| ID         | Name                  | Role / Contribution                                             |
+|------------|-----------------------|-----------------------------------------------------------------|
+| dbu1402284 | Samuel Tale           | PySpark ETL scripts, data cleaning, and transformation          |
+| —          | Daniel Kumilachewu    | DuckDB integration, table creation, and loading functions       |
+| dbu1402286 | Samuel Esubalew       | Data analysis, visualizations, and exploratory insights         |
+| —          | Biniyam Nibret        | Documentation, pipeline orchestration, and project management   |
+
