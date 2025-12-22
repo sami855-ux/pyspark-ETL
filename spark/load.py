@@ -34,9 +34,7 @@ def load_to_duckdb(
         SELECT * FROM pdf WHERE FALSE
     """)
 
-    # -----------------------------------
     # Register Pandas DataFrame in DuckDB
-    # -----------------------------------
     # This makes the Pandas DF accessible in SQL as a temporary table
     con.register("tmp_pdf", pdf)
 
