@@ -7,7 +7,7 @@ from orchestrator import etl_pipeline
 
 # Create a Scheduled Deployment
 deployment = Deployment.build_from_flow(
-    # The Prefect flow to be deployed
+    # The Prefect Flow to be Deployed
     flow=etl_pipeline,
 
     # Name of the deployment (appears in Prefect UI)
