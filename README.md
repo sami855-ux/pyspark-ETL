@@ -1,4 +1,4 @@
-# Crime Data ETL & Analysis – São Paulo, Brazil
+# Crime Data ETL & Analysis
 
 ## Project Overview
 
