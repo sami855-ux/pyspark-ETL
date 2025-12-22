@@ -1,8 +1,74 @@
-# pyspark-ETL
+# Crime Data ETL & Analysis – São Paulo, Brazil
 
-Raw data (CSV/Parquet) → ETL pipeline (Spark + Prefect) → DuckDB → dbt models → BI tool dashboards
+## Project Overview
 
-- Spark extracts and transforms raw data.
-- DuckDB stores the transformed data.
-- dbt creates additional analytics-ready models (e.g., aggregated tables, metrics, snapshots).
-- BI tools connect to DuckDB and use dbt’s models to visualize insights.
+This project processes and analyzes **10 years of crime data** from the largest city in South America, São Paulo, Brazil. The dataset was collected via Brazil’s Freedom of Information law and includes all crime occurrences handled by the PM (Polícia Militar).
+
+The goal of this project is to:
+
+- Transform and clean the raw crime data using **PySpark**.
+- Store the processed data efficiently in **DuckDB** for analytics.
+- Enable visualization and potential predictive analysis on crime trends.
+
+---
+
+## Dataset
+
+### Context
+
+Brazil has a strong Freedom of Information law, allowing citizens to request public data. Despite legal access, bureaucracy often makes it hard to retrieve. This dataset represents a **massive information request** made to the São Paulo government, covering the last 10 years of crime records.
+
+### Content
+
+- Structured data about all crime occurrences acted upon by the PM.
+- Inconsistent completeness due to delayed reporting in some areas.
+- Excludes historical details of each crime report for privacy reasons.
+
+### Inspiration
+
+- Visualize how crime has evolved over time and across different areas of São Paulo.
+- Predict high-risk times and locations to help police deployment and planning.
+
+### Acknowledgements
+
+Thanks to the **SSP (Secretaria de Segurança Pública)** for providing the dataset promptly.
+
+---
+
+## Architecture Diagram
+
+Raw Crime Data (CSV/Parquet)
+│
+▼
+PySpark ETL
+
+    Clean & transform data
+
+    Aggregate, filter, add derived fields
+    │
+    ▼
+    DuckDB
+
+    Store processed data
+
+    Enable fast SQL queries for analysis
+
+---
+
+## Installation & Running the Pipeline
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/crime-data-etl.git
+cd crime-data-etl
+```
+
+### 2. Create a Python Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+venv\Scripts\activate     # Windows
+
+```
