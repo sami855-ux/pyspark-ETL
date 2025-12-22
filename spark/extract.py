@@ -3,14 +3,12 @@ from pathlib import Path
 from pyspark.sql import SparkSession, DataFrame
 from pyspark.sql import functions as F
 
-# Logging Configuration
 # Sets up logging to show INFO-level messages with timestamps
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s"
 )
 logger = logging.getLogger(__name__)
-
 
 class SparkDataExtractor:
     """
@@ -71,7 +69,7 @@ class SparkDataExtractor:
             .option("inferSchema", infer_schema)
             .csv(path)
         )
-
+        
         # Remove corrupt records if Spark detects any
         if "_corrupt_record" in df.columns:
             df = df.filter(df["_corrupt_record"].isNull())
