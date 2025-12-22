@@ -12,13 +12,13 @@ def extract_task():
     extractor = SparkDataExtractor()
 
     logger.info("Extracting CSV data")
-    df_csv = extractor.extract_csv("./data/raw/data_1.csv")
+    df_csv = extractor.extract_csv("./data/raw/2009_BO.csv")
 
     logger.info("Extracting Parquet data")
-    df_parquet = extractor.extract_parquet("./data/raw/data2.parquet")
+    df_parquet = extractor.extract_parquet("./data/raw/2007_BO.parquet")
     
     logger.info("Extracting JSON data")
-    df_json = extractor.extract_json("./data/raw/datajson.json")
+    df_json = extractor.extract_json("./data/raw/2008_BO.json")
 
     logger.info("Data extraction completed successfully")
     return df_csv, df_parquet, df_json
@@ -50,11 +50,23 @@ def load_task(df):
     logger = get_run_logger()
     logger.info("Starting load to DuckDB")
 
-    # Convert to pandas internally handles any Spark issues
+    # Load into DuckDB
     load_to_duckdb(df)
-
     logger.info("Data successfully loaded into DuckDB")
 
+    # Write to Parquet
+    output_parquet_path = "./data/processed/incidents.parquet"
+
+    # Ensure the folder exists
+    import os
+    os.makedirs(os.path.dirname(output_parquet_path), exist_ok=True)
+
+    # Convert Spark DF to Pandas for writing
+    pdf = df.toPandas()
+
+    # Save Parquet
+    pdf.to_parquet(output_parquet_path, index=False)
+    logger.info(f"Data written to Parquet at {output_parquet_path}")
 
 # Flow
 @flow(name="BigData_ETL_Pipeline")
