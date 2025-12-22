@@ -2,6 +2,7 @@ from prefect import flow, task, get_run_logger
 from spark.extract import SparkDataExtractor
 from spark.transform import DataFrameTransformer
 from spark.load import load_to_duckdb
+import os
 
 # Tasks
 @task
@@ -29,44 +30,54 @@ def transform_task(dfs):
     logger = get_run_logger()
     logger.info("Starting data transformation")
 
-    # 1. Combine DataFrames safely
+    # 1️⃣ Combine DataFrames safely
     combined_df = dfs[0]
     for df in dfs[1:]:
-        # unionByName with allowMissingColumns handles different schemas
         combined_df = combined_df.unionByName(df, allowMissingColumns=True)
-
     logger.info("DataFrames combined")
 
-    # 2. Apply transformations using your transformer
+    # 2️⃣ Apply transformations using DataFrameTransformer
     transformer = DataFrameTransformer(combined_df)
-    df_transformed = transformer.fill_nulls({}).get()
 
-    logger.info("Data transformation completed successfully")
+    df_transformed = (
+        transformer
+        # Fill nulls for non-critical columns if desired
+        .fill_nulls({
+            "FLAG_STATUS13": "UNKNOWN",
+            "SEXO_PESSOA": "N/A",
+            "COR": "N/A",
+            "DESCR_PROFISSAO": "N/A"
+        })
+        .get()
+    )
+
+    logger.info(f"Data transformation completed successfully. Row count: {df_transformed.count()}")
+
     return df_transformed
 
-
 @task
-def load_task(df):
+def load_task(df, max_rows=10000):
     logger = get_run_logger()
     logger.info("Starting load to DuckDB")
 
-    # Load into DuckDB
-    load_to_duckdb(df)
+    # Limit the DataFrame first
+    df_limited = df.limit(max_rows)
+    
+    # 1️⃣ Load into DuckDB
+    load_to_duckdb(df_limited)
     logger.info("Data successfully loaded into DuckDB")
 
-    # Write to Parquet
-    output_parquet_path = "./data/processed/incidents.parquet"
+    # 2️⃣ Get row count (of the limited DataFrame)
+    row_count = df_limited.count()
+    logger.info(f"Number of rows loaded: {row_count}")
 
-    # Ensure the folder exists
-    import os
-    os.makedirs(os.path.dirname(output_parquet_path), exist_ok=True)
+    # 4️⃣ Write to CSV
+    output_csv_path = "./data/processed/incidents.csv"
+    os.makedirs(os.path.dirname(output_csv_path), exist_ok=True)
+    df_limited.toPandas().to_csv(output_csv_path, index=False)
+    logger.info(f"Data written to CSV at {output_csv_path}")
 
-    # Convert Spark DF to Pandas for writing
-    pdf = df.toPandas()
-
-    # Save Parquet
-    pdf.to_parquet(output_parquet_path, index=False)
-    logger.info(f"Data written to Parquet at {output_parquet_path}")
+    return row_count
 
 # Flow
 @flow(name="BigData_ETL_Pipeline")

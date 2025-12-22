@@ -71,6 +71,51 @@ class DataFrameTransformer:
         return self
 
     # -----------------------
+    # Row Cleaning / Dropping
+    # -----------------------
+    def drop_null_rows(self, columns: List[str], how: str = "any") -> 'DataFrameTransformer':
+        """
+        Drop rows with nulls in specified columns.
+        `how` can be 'any' (default) or 'all'.
+        """
+        self.df = self.df.dropna(subset=columns, how=how)
+        return self
+
+    def drop_all_null_rows(self) -> 'DataFrameTransformer':
+        """Drop rows where all columns are null."""
+        self.df = self.df.dropna(how="all")
+        return self
+
+    def drop_duplicates(self, columns: List[str] = None) -> 'DataFrameTransformer':
+        """
+        Drop duplicate rows.
+        If columns are provided, duplicates are checked based on those columns.
+        """
+        if columns:
+            self.df = self.df.dropDuplicates(columns)
+        else:
+            self.df = self.df.dropDuplicates()
+        return self
+
+    def drop_invalid_numeric(self, column: str, min_value: float = None, max_value: float = None) -> 'DataFrameTransformer':
+        """
+        Drop rows where numeric values are outside valid ranges.
+        """
+        condition = None
+        if min_value is not None:
+            condition = col(column) >= min_value
+        if max_value is not None:
+            condition = (condition & (col(column) <= max_value)) if condition is not None else col(column) <= max_value
+        if condition is not None:
+            self.df = self.df.filter(condition)
+        return self
+
+    def drop_invalid_values(self, column: str, valid_values: List[any]) -> 'DataFrameTransformer':
+        """Keep only rows where column values are in valid_values."""
+        self.df = self.df.filter(col(column).isin(valid_values))
+        return self
+
+    # -----------------------
     # Get the final DataFrame
     # -----------------------
     def get(self) -> DataFrame:
