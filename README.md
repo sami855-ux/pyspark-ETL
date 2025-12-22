@@ -125,8 +125,7 @@ Orchestration & Deployment Structure
 etl-spark/
 ├── orchestrator.py          # Main ETL orchestration file
 ├── deployments/             # Scheduling & execution configurations
-│   ├── schedule.sh          # Shell script for scheduled execution
-│   └── run_pipeline.sh      # Pipeline runner script
+│   ├── etl_schedule.py        # Shell script for scheduled     
 ├── spark/
 │   ├── extract.py           # Data extraction logic
 │   ├── transform.py         # Data transformation logic
