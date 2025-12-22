@@ -19,9 +19,7 @@ def load_to_duckdb(
     # DuckDB integrates natively with Pandas DataFrames
     pdf = df_limited.toPandas()
 
-    # -----------------------------------
     # Connect to DuckDB database
-    # -----------------------------------
     # If the database file does not exist, DuckDB creates it
     con = duckdb.connect(database=db_path)
 
