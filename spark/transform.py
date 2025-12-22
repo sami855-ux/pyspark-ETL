@@ -37,9 +37,9 @@ class DataFrameTransformer:
         self.df = self.df.withColumn(column_name, when(condition, true_value).otherwise(false_value))
         return self
 
-    # -----------------------
+     
     # Sorting and Aggregation
-    # -----------------------
+   
     def sort_dataframe(self, columns: List[str], ascending: bool = True) -> 'DataFrameTransformer':
         self.df = self.df.orderBy([col(c).asc() if ascending else col(c).desc() for c in columns])
         return self
@@ -62,16 +62,16 @@ class DataFrameTransformer:
         self.df = self.df.groupBy(*group_by_cols).agg(*agg_exprs)
         return self
 
-    # -----------------------
+     
     # Expression-Based Column
-    # -----------------------
+    
     def add_expr_column(self, column_name: str, expression: str) -> 'DataFrameTransformer':
         self.df = self.df.withColumn(column_name, expr(expression))
         return self
 
-    # -----------------------
+    
     # Row Cleaning / Dropping
-    # -----------------------
+    
     def drop_null_rows(self, columns: List[str], how: str = "any") -> 'DataFrameTransformer':
         """
         Drop rows with nulls in specified columns.
@@ -114,8 +114,8 @@ class DataFrameTransformer:
         self.df = self.df.filter(col(column).isin(valid_values))
         return self
 
-    # -----------------------
+   
     # Get the final DataFrame
-    # -----------------------
+     
     def get(self) -> DataFrame:
         return self.df
