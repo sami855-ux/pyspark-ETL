@@ -70,7 +70,7 @@ class SparkDataExtractor:
             .csv(path)
         )
         
-        # Remove corrupt records if Spark detects any
+        # Remove Corrupt Records if Spark detects any
         if "_corrupt_record" in df.columns:
             df = df.filter(df["_corrupt_record"].isNull())
 
