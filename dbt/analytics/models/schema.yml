@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_incidents
+    description: "Staging table for incidents data"
+    columns:
+      - name: NUM_BO
+        tests:
+          - not_null
+          - unique
+      - name: DATA_OCORRENCIA
+        tests:
+          - not_null
+      - name: LAT
+        tests:
+          - not_null
+      - name: LON
+        tests:
+          - not_null
